@@ -50,5 +50,9 @@ services:
       DB_PASSWORD: root
       DB_NAME: inspecoesdb
 
+    volumes:
+      - ./backend:/app
+      - /app/node_modules      
+
 volumes:
   mysql_data:

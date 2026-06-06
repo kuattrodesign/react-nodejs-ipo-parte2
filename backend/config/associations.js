@@ -4,53 +4,49 @@ const Veiculo = require('../models/Veiculo');
 const Inspetor = require('../models/Inspetor');
 const Inspecao = require('../models/Inspecao');
 
-//
-// CLIENTE -> VEICULOS
-//
+console.log('ASSOCIATIONS LOADED');
 
 Cliente.hasMany(Veiculo, {
-    foreignKey: 'codcli'
+    foreignKey: 'codcli',
+    as: 'veiculos'
 });
 
 Veiculo.belongsTo(Cliente, {
-    foreignKey: 'codcli'
+    foreignKey: 'codcli',
+    as: 'cliente'
 });
 
-//
-// MARCA -> VEICULOS
-//
-
 Marca.hasMany(Veiculo, {
-    foreignKey: 'codmarca'
+    foreignKey: 'codmarca',
+    as: 'veiculos'
 });
 
 Veiculo.belongsTo(Marca, {
-    foreignKey: 'codmarca'
+    foreignKey: 'codmarca',
+    as: 'marca'
 });
 
-//
-// CLIENTE -> INSPECOES
-//
-
 Cliente.hasMany(Inspecao, {
-    foreignKey: 'codcli'
+    foreignKey: 'codcli',
+    as: 'inspecoes'
 });
 
 Inspecao.belongsTo(Cliente, {
-    foreignKey: 'codcli'
+    foreignKey: 'codcli',
+    as: 'cliente'
 });
 
-//
-// INSPETOR -> INSPECOES
-//
-
 Inspetor.hasMany(Inspecao, {
-    foreignKey: 'codinspetor'
+    foreignKey: 'codinspetor',
+    as: 'inspecoes'
 });
 
 Inspecao.belongsTo(Inspetor, {
-    foreignKey: 'codinspetor'
+    foreignKey: 'codinspetor',
+    as: 'inspetor'
 });
+
+console.log(Veiculo.associations);
 
 module.exports = {
     Cliente,

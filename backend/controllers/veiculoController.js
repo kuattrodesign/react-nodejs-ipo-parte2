@@ -1,58 +1,64 @@
 const Veiculo = require('../models/Veiculo');
 const Cliente = require('../models/Cliente');
 const Marca = require('../models/Marca');
+const response = require('../utils/response');
 
 exports.listar = async (req, res) => {
+
+    console.log(
+        'ASSOCIAÇÕES:',
+        Object.keys(Veiculo.associations)
+    );
+
     try {
 
-        const veiculos = await Veiculo.findAll({
+        const data = await Veiculo.findAll({
             include: [
-                Cliente,
-                Marca
-            ]
+                { model: Cliente, as: 'cliente' },
+                { model: Marca, as: 'marca' }
+            ]         
         });
 
-        res.json(veiculos);
+        res.json(
+            response.success(data, "Veículos listados")
+        );
 
-    } catch (error) {
-        res.status(500).json({
-            erro: error.message
-        });
+    } catch (err) {
+        res.status(500).json(
+            response.error("aiaiai" + err.message)
+        );
     }
 };
 
 exports.obter = async (req, res) => {
     try {
+        const data = await Veiculo.findByPk(req.params.id, {
+            include: [
+                { model: Cliente, as: 'cliente' },
+                { model: Marca, as: 'marca' }
+            ]
+        });
 
-        const veiculo = await Veiculo.findByPk(
-            req.params.id,
-            {
-                include: [
-                    Cliente,
-                    Marca
-                ]
-            }
-        );
-
-        if (!veiculo) {
-            return res.status(404).json({
-                mensagem: 'Veículo não encontrado'
-            });
+        if (!data) {
+            return res.status(404).json(
+                response.error("Veículo não encontrado", 404)
+            );
         }
 
-        res.json(veiculo);
+        res.json(
+            response.success(data)
+        );
 
-    } catch (error) {
-        res.status(500).json({
-            erro: error.message
-        });
+    } catch (err) {
+        res.status(500).json(
+            response.error(err.message)
+        );
     }
 };
 
 exports.inserir = async (req, res) => {
     try {
-
-        const novoVeiculo = await Veiculo.create({
+        const data = await Veiculo.create({
             codmatricula: req.body.codmatricula,
             datalivrete: req.body.datalivrete,
             anofabrico: req.body.anofabrico,
@@ -60,48 +66,46 @@ exports.inserir = async (req, res) => {
             codmarca: req.body.codmarca
         });
 
-        res.status(201).json(novoVeiculo);
+        res.status(201).json(
+            response.success(data, "Veículo criado")
+        );
 
-    } catch (error) {
-        res.status(500).json({
-            erro: error.message
-        });
+    } catch (err) {
+        res.status(500).json(
+            response.error(err.message)
+        );
     }
 };
 
 exports.alterar = async (req, res) => {
     try {
-
-        const [updated] = await Veiculo.update(
-            req.body,
-            {
-                where: {
-                    codveiculo: req.params.id
-                }
+        const [updated] = await Veiculo.update(req.body, {
+            where: {
+                codveiculo: req.params.id
             }
-        );
+        });
 
         if (!updated) {
-            return res.status(404).json({
-                mensagem: 'Veículo não encontrado'
-            });
+            return res.status(404).json(
+                response.error("Veículo não encontrado", 404)
+            );
         }
 
-        const veiculoAtualizado =
-            await Veiculo.findByPk(req.params.id);
+        const data = await Veiculo.findByPk(req.params.id);
 
-        res.json(veiculoAtualizado);
+        res.json(
+            response.success(data, "Veículo atualizado")
+        );
 
-    } catch (error) {
-        res.status(500).json({
-            erro: error.message
-        });
+    } catch (err) {
+        res.status(500).json(
+            response.error(err.message)
+        );
     }
 };
 
 exports.apagar = async (req, res) => {
     try {
-
         const deleted = await Veiculo.destroy({
             where: {
                 codveiculo: req.params.id
@@ -109,18 +113,18 @@ exports.apagar = async (req, res) => {
         });
 
         if (!deleted) {
-            return res.status(404).json({
-                mensagem: 'Veículo não encontrado'
-            });
+            return res.status(404).json(
+                response.error("Veículo não encontrado", 404)
+            );
         }
 
-        res.json({
-            mensagem: 'Veículo eliminado com sucesso'
-        });
+        res.json(
+            response.success(null, "Veículo eliminado")
+        );
 
-    } catch (error) {
-        res.status(500).json({
-            erro: error.message
-        });
+    } catch (err) {
+        res.status(500).json(
+            response.error(err.message)
+        );
     }
 };

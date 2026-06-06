@@ -11,3 +11,6 @@ docker compose restart api
 
 # terminar /* apagar o volume 
 docker compose down -v
+
+# terminar /* apagar  antes de fazer o build para novas atualizações
+docker compose down 

@@ -5,6 +5,8 @@ const cors = require('cors');
 
 const sequelize = require('./config/database');
 
+console.log('SERVER ARRANCOU EM', new Date());
+
 require('./config/associations');
 
 const clientes = require('./routes/clientes');
